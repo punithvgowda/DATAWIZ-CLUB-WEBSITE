@@ -1,0 +1,305 @@
+.dw-home-display {
+  font-size: clamp(3rem, 6.5vw, 5.75rem);
+  letter-spacing: -0.045em;
+  line-height: 0.94;
+}
+
+.dw-home-light {
+  --color-page: #f8f7fc;
+  --color-surface: #ffffff;
+  --color-content: #110d1b;
+  --color-muted: #4b4463;
+  --color-line: #c4b5fd;
+  --color-brand-light: #7e22ce;
+  --color-brand-accent: #0284c7;
+}
+
+.dw-home-light .dw-portal-emblem img {
+  filter: drop-shadow(0 4px 12px rgba(17, 13, 27, 0.16));
+}
+
+.dw-home-kicker {
+  font-size: 11px;
+  letter-spacing: 0.14em;
+}
+
+.dw-home-loader {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  background-color: var(--color-page);
+  transition: opacity 420ms cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+.dw-home-loader-exiting {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.dw-portal-chrome {
+  transition: opacity 160ms cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+.dw-home-loader-exiting .dw-portal-chrome {
+  opacity: 0;
+}
+
+.dw-portal-stage {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: min(368px, 86vw);
+  height: min(368px, 86vw);
+  perspective: 900px;
+}
+
+.dw-portal-ring {
+  position: absolute;
+  inset: 0;
+  transform: rotate(-90deg);
+  transition: opacity 180ms ease-out;
+}
+
+.dw-home-loader-exiting .dw-portal-ring {
+  opacity: 0;
+}
+
+.dw-portal-emblem {
+  position: relative;
+  width: min(296px, 69vw);
+  height: min(296px, 69vw);
+  transform-style: preserve-3d;
+  animation: dw-portal-snap 460ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  transition:
+    transform 540ms cubic-bezier(0.7, 0, 0.84, 0),
+    opacity 420ms cubic-bezier(0.7, 0, 0.84, 0);
+  will-change: transform, opacity;
+}
+
+.dw-portal-emblem-alive {
+  width: 100%;
+  height: 100%;
+  animation: dw-logo-alive 2.4s cubic-bezier(0.45, 0, 0.55, 1) infinite;
+  will-change: transform;
+}
+
+@keyframes dw-logo-alive {
+  0%,
+  100% {
+    transform: translateY(0px) rotateX(2deg) rotateY(-5deg) scale(1);
+  }
+  50% {
+    transform: translateY(-5px) rotateX(-2deg) rotateY(5deg) scale(1.04);
+  }
+}
+
+.dw-home-loader-exiting .dw-portal-emblem {
+  transform: scale(40);
+  opacity: 0;
+}
+
+@keyframes dw-portal-snap {
+  from {
+    opacity: 0;
+    transform: translateY(-28px) scale(0.72) rotateX(18deg);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1) rotateX(0deg);
+  }
+}
+
+.dw-hero-enter {
+  animation: dw-hero-stagger 480ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes dw-hero-stagger {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.dw-home-hero-mesh {
+  background-image:
+    radial-gradient(circle at 14% 20%, rgba(147, 51, 234, 0.08), transparent 42%),
+    radial-gradient(circle at 86% 24%, rgba(56, 189, 248, 0.07), transparent 42%),
+    radial-gradient(rgba(184, 180, 199, 0.08) 1px, transparent 1px);
+  background-size: auto, auto, 28px 28px;
+}
+
+.dw-home-light .dw-home-hero-mesh {
+  background-image:
+    radial-gradient(circle at 14% 20%, rgba(147, 51, 234, 0.06), transparent 42%),
+    radial-gradient(circle at 86% 24%, rgba(2, 132, 199, 0.06), transparent 42%),
+    radial-gradient(rgba(75, 68, 99, 0.1) 1px, transparent 1px);
+}
+
+.dw-home-surface-panel {
+  position: relative;
+  border: 1px solid color-mix(in srgb, var(--color-line) 70%, transparent);
+  border-radius: 6px;
+  background-color: var(--color-surface);
+  transition: border-color 180ms cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+.dw-home-surface-panel:hover {
+  border-color: color-mix(in srgb, var(--color-brand-light) 75%, transparent);
+}
+
+.dw-home-surface-panel::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 6%;
+  right: 6%;
+  height: 1px;
+  pointer-events: none;
+  background: radial-gradient(
+    ellipse at center,
+    rgba(255, 255, 255, 0.2),
+    transparent 70%
+  );
+}
+
+.dw-home-light .dw-home-surface-panel::before {
+  background: radial-gradient(
+    ellipse at center,
+    rgba(147, 51, 234, 0.25),
+    transparent 70%
+  );
+}
+
+.dw-home-metric-cell {
+  transition: background-color 180ms cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+.dw-home-metric-cell:hover {
+  background-color: color-mix(in srgb, var(--color-surface) 65%, transparent);
+}
+
+.dw-home-event-row {
+  border-left: 2px solid transparent;
+  transition:
+    border-color 180ms cubic-bezier(0.23, 1, 0.32, 1),
+    padding-left 180ms cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+.dw-home-event-row:hover {
+  border-left-color: var(--color-brand-accent);
+  padding-left: 16px;
+}
+
+.dw-home-btn {
+  border-radius: 4px;
+  transition:
+    transform 150ms cubic-bezier(0.23, 1, 0.32, 1),
+    background-color 150ms cubic-bezier(0.23, 1, 0.32, 1),
+    border-color 150ms cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+.dw-home-btn:active {
+  transform: scale(0.97);
+}
+
+.dw-home-tab-underline {
+  transition: transform 200ms cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+.dw-home-panel-fade {
+  animation: dw-home-fade 160ms cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+@keyframes dw-home-fade {
+  from {
+    opacity: 0.45;
+    transform: translateY(2px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.dw-home-cell {
+  transition: background-color 160ms cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+.dw-home-cell:hover {
+  background-color: var(--color-surface);
+}
+
+.dw-home-arrow-diag {
+  transition: transform 160ms cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+.group:hover .dw-home-arrow-diag {
+  transform: translate(2px, -2px);
+}
+
+.dw-home-arrow-right {
+  transition: transform 160ms cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+.group:hover .dw-home-arrow-right {
+  transform: translateX(3px);
+}
+
+.dw-home-pulse {
+  animation: dw-home-pulse-anim 2.2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+@keyframes dw-home-pulse-anim {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.35;
+  }
+}
+
+.dw-home-focus:focus-visible {
+  outline: 2px solid var(--color-brand-accent);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dw-home-loader,
+  .dw-portal-chrome,
+  .dw-portal-ring,
+  .dw-portal-emblem,
+  .dw-home-btn,
+  .dw-home-tab-underline,
+  .dw-home-cell,
+  .dw-home-surface-panel,
+  .dw-home-metric-cell,
+  .dw-home-event-row,
+  .dw-home-arrow-diag,
+  .dw-home-arrow-right {
+    transition: none;
+  }
+
+  .dw-portal-emblem,
+  .dw-portal-emblem-alive,
+  .dw-hero-enter,
+  .dw-home-panel-fade,
+  .dw-home-pulse {
+    animation: none;
+  }
+
+  .dw-home-loader-exiting .dw-portal-emblem {
+    transform: none;
+  }
+
+  .dw-home-btn:active,
+  .group:hover .dw-home-arrow-diag,
+  .group:hover .dw-home-arrow-right {
+    transform: none;
+  }
+}

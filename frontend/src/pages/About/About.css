@@ -1,0 +1,67 @@
+.dw-about-display {
+  font-size: clamp(2.75rem, 5.5vw, 4.75rem);
+  letter-spacing: -0.045em;
+  line-height: 0.96;
+}
+
+.dw-about-light {
+  --color-page: #f8f7fc;
+  --color-surface: #ffffff;
+  --color-content: #110d1b;
+  --color-muted: #4b4463;
+  --color-line: #c4b5fd;
+  --color-brand-light: #7e22ce;
+  --color-brand-accent: #0284c7;
+}
+
+.dw-about-hero-mesh {
+  background-image:
+    radial-gradient(circle at 14% 18%, rgba(147, 51, 234, 0.08), transparent 42%),
+    radial-gradient(circle at 86% 24%, rgba(56, 189, 248, 0.06), transparent 42%),
+    radial-gradient(rgba(184, 180, 199, 0.08) 1px, transparent 1px);
+  background-size: auto, auto, 28px 28px;
+}
+
+.dw-about-light .dw-about-hero-mesh {
+  background-image:
+    radial-gradient(circle at 14% 18%, rgba(147, 51, 234, 0.06), transparent 42%),
+    radial-gradient(circle at 86% 24%, rgba(2, 132, 199, 0.06), transparent 42%),
+    radial-gradient(rgba(75, 68, 99, 0.1) 1px, transparent 1px);
+}
+
+.dw-about-kicker {
+  font-size: 11px;
+  letter-spacing: 0.14em;
+}
+
+.dw-about-cell {
+  transition: background-color 160ms cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+.dw-about-cell:hover {
+  background-color: var(--color-surface);
+}
+
+.dw-about-arrow-diag {
+  transition: transform 160ms cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+.group:hover .dw-about-arrow-diag {
+  transform: translate(2px, -2px);
+}
+
+.dw-about-focus:focus-visible {
+  outline: 2px solid var(--color-brand-accent);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dw-about-cell,
+  .dw-about-arrow-diag {
+    transition: none;
+  }
+
+  .group:hover .dw-about-arrow-diag {
+    transform: none;
+  }
+}
