@@ -1,3 +1,17 @@
+import { lazy, Suspense } from "react";
+
+const TeamDirectory = lazy(() => import("./TeamDirectory"));
+
 export default function Team() {
-  return <h1 className="py-20 text-center text-4xl">Our Team</h1>;
+  return (
+    <Suspense
+      fallback={
+        <p className="py-20 text-center" role="status">
+          Loading team…
+        </p>
+      }
+    >
+      <TeamDirectory />
+    </Suspense>
+  );
 }
